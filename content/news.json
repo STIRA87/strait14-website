@@ -1,0 +1,35 @@
+[
+  {
+    "title": "AI Inference Providers Failed to Detect Hacking and Prompt Theft, Says Dragos",
+    "url": "https://www.securityweek.com/ai-inference-providers-failed-to-detect-hacking-and-prompt-theft-says-dragos/",
+    "source": "SecurityWeek",
+    "date": "2026-11",
+    "excerpt": {
+      "en": "According to Dragos, attackers broke into at least three AI inference providers and copied customer prompts, and none of the providers noticed until they were told. The gateway OpenRouter removed three providers from its service.",
+      "fr": "Selon Dragos, des attaquants se sont introduits chez au moins trois fournisseurs d'inférence IA et ont copié des prompts de clients, sans qu'aucun fournisseur ne s'en aperçoive avant d'être prévenu. La passerelle OpenRouter a retiré trois fournisseurs de son service.",
+      "nl": "Volgens Dragos braken aanvallers in bij minstens drie AI-inferentieproviders en kopieerden ze prompts van klanten, zonder dat de providers het merkten tot ze werden verwittigd. De gateway OpenRouter verwijderde drie providers uit zijn dienst."
+    }
+  },
+  {
+    "title": "Google fixes GeminiJack zero-click exposing corporate Gmail, Calendar invites, shared Docs",
+    "url": "https://cybernews.com/security/google-geminijack-zero-click-flaw-leaks-corporate-gmail-calendar-docs/",
+    "source": "Cybernews",
+    "date": "2025-12",
+    "excerpt": {
+      "en": "Noma Labs found a prompt injection flaw in Google Gemini Enterprise: instructions hidden in a shared document could make an employee's ordinary search leak Gmail, Calendar and Docs data. Google has fixed it.",
+      "fr": "Noma Labs a découvert une faille d'injection de prompt dans Google Gemini Enterprise : des instructions cachées dans un document partagé pouvaient faire fuiter des données Gmail, Agenda et Docs lors d'une simple recherche d'un employé. Google l'a corrigée.",
+      "nl": "Noma Labs ontdekte een prompt-injectielek in Google Gemini Enterprise: instructies verstopt in een gedeeld document konden bij een gewone zoekopdracht van een medewerker gegevens uit Gmail, Agenda en Docs laten lekken. Google heeft het lek gedicht."
+    }
+  },
+  {
+    "title": "ShadowLeak: a ChatGPT flaw that could leak Gmail data",
+    "url": "https://www.theverge.com/news/781746/chatgpt-gmail-shadow-leak",
+    "source": "The Verge",
+    "date": "2025-09",
+    "excerpt": {
+      "en": "Security firm Radware showed that one crafted email could make ChatGPT's Deep Research agent send Gmail inbox data to an attacker, with no click from the user. OpenAI has since fixed the flaw.",
+      "fr": "La société de sécurité Radware a montré qu'un seul e-mail piégé pouvait amener l'agent Deep Research de ChatGPT à transmettre le contenu d'une boîte Gmail à un attaquant, sans aucun clic de l'utilisateur. OpenAI a depuis corrigé la faille.",
+      "nl": "Beveiligingsbedrijf Radware toonde aan dat één gemanipuleerde e-mail volstond om de Deep Research-agent van ChatGPT Gmail-gegevens naar een aanvaller te laten sturen, zonder enige klik van de gebruiker. OpenAI heeft het lek intussen gedicht."
+    }
+  }
+]

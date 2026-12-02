@@ -1,0 +1,10 @@
+# Placeholders only. Never commit real values.
+# Production: enter these in Cloudflare (Settings > Variables and Secrets); mark SMTP_USER and SMTP_PASS as secrets.
+# Local testing: copy this file to .dev.vars (ignored by git) and fill it in.
+SMTP_HOST=smtp.example.com
+SMTP_PORT=587
+SMTP_ENCRYPTION=starttls
+SMTP_USER=your-smtp-user-name
+SMTP_PASS=your-smtp-password
+CONTACT_FROM=stijn@strait14.com
+CONTACT_TO=info@strait14.com

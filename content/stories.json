@@ -1,0 +1,47 @@
+[
+  {
+    "quote": {
+      "en": "Since we've started using Isaac to run our company's social media accounts, we have more time to focus on what really matters.",
+      "fr": "Depuis que nous utilisons Isaac pour gérer les comptes de réseaux sociaux de notre entreprise, nous avons plus de temps pour nous concentrer sur l'essentiel.",
+      "nl": "Sinds we Isaac gebruiken om de socialemedia-accounts van ons bedrijf te beheren, hebben we meer tijd voor wat er echt toe doet."
+    },
+    "name": "Ellen",
+    "rating": 5
+  },
+  {
+    "quote": {
+      "en": "The way Marie handles our large and complex Excel files, she counts for 2 full-time employees!",
+      "fr": "Vu la façon dont Marie traite nos fichiers Excel volumineux et complexes, elle vaut deux employés à temps plein !",
+      "nl": "Zoals Marie onze grote en complexe Excel-bestanden verwerkt, telt ze voor twee voltijdse medewerkers!"
+    },
+    "name": "Tobias",
+    "rating": 5
+  },
+  {
+    "quote": {
+      "en": "The service STRAIT 14 provided has been impeccable from start to finish.",
+      "fr": "Le service fourni par STRAIT 14 a été impeccable du début à la fin.",
+      "nl": "De service van STRAIT 14 was onberispelijk van begin tot eind."
+    },
+    "name": "Mark",
+    "rating": 5
+  },
+  {
+    "quote": {
+      "en": "It is refreshing to use a capable AI model without worrying about privacy or usage limits. 100% recommended!",
+      "fr": "Quel plaisir d'utiliser un modèle d'IA performant sans se soucier de la confidentialité ni des limites d'utilisation. Recommandé à 100 % !",
+      "nl": "Het is verfrissend om een krachtig AI-model te gebruiken zonder zorgen over privacy of gebruikslimieten. 100% aanbevolen!"
+    },
+    "name": "Charlotte",
+    "rating": 5
+  },
+  {
+    "quote": {
+      "en": "I was surprised at the ease with which Marie analyzed and improved our technical drawings. Scary good!!",
+      "fr": "J'ai été surpris par la facilité avec laquelle Marie a analysé et amélioré nos dessins techniques. D'une efficacité redoutable !!",
+      "nl": "Ik was verrast door het gemak waarmee Marie onze technische tekeningen analyseerde en verbeterde. Griezelig goed!!"
+    },
+    "name": "Rudy",
+    "rating": 5
+  }
+]
