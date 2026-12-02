@@ -10,7 +10,7 @@
   "lang_label": ["Language", "Langue", "Taal"],
 
   "tagline": ["AI consulting", "Conseil en IA", "AI-consulting"],
-  "hint": ["Hover over or tap a letter", "Survolez ou touchez une lettre", "Beweeg over een letter of tik erop"],
+  "hint": ["Hover over or tap a letter", "Survolez ou touchez une lettre", "Beweeg over een letter of klik erop"],
   "c_s_title": ["Safe", "Safe · Sûre", "Safe · Veilig"],
   "c_s_text": ["Your data and files never leave your machine. No one is reading your conversation.", "Vos données et fichiers ne quittent jamais votre machine. Personne ne lit vos conversations.", "Uw gegevens en bestanden verlaten uw machine nooit. Niemand leest uw gesprekken mee."],
   "c_t_title": ["Trusted", "Trusted · Fiable", "Trusted · Betrouwbaar"],
