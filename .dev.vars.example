@@ -8,3 +8,9 @@ SMTP_USER=your-smtp-user-name
 SMTP_PASS=your-smtp-password
 CONTACT_FROM=stijn@strait14.com
 CONTACT_TO=info@strait14.com
+
+# Online payment (Mollie). All optional: without a live key the order form emails an order request instead.
+MOLLIE_LIVE_KEY=live_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+MOLLIE_TEST_KEY=test_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+# A word of your choice. Opening the order page with ?test=<this word> uses the test key.
+MOLLIE_TEST_CODE=choose-a-word
