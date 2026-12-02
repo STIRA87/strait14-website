@@ -3,10 +3,10 @@ window.S14_PREVIEW = true;
 (function () {
   var mount = document.getElementById("mount");
   var current = "";
-  function toHash(path) { var p = path.split("/").filter(Boolean); return p[0] + "-" + (p[1] || "home"); }
+  function toHash(path) { var p = path.split("/").filter(Boolean); return p[0] + "-" + (p.slice(1).join("-") || "home"); }
   function fromHash(hash) {
-    var m = /^#([a-z]{2})-([a-z]+)$/.exec(hash || "");
-    return m ? "/" + m[1] + "/" + (m[2] === "home" ? "" : m[2] + "/") : null;
+    var m = /^#([a-z]{2})-([a-z-]+)$/.exec(hash || "");
+    return m ? "/" + m[1] + "/" + (m[2] === "home" ? "" : m[2].replace("-", "/") + "/") : null;
   }
   function show(path, search) {
     var tpl = document.querySelector('template[data-route="' + path + '"]') || document.querySelector('template[data-route="/en/"]');

@@ -17,7 +17,7 @@ DIST = ROOT / "dist"
 SITE = "https://strait14.com"
 LANGS = ["en", "fr", "nl"]
 NAV = ["products", "services", "news", "stories", "contact"]
-PAGES = ["", "products", "services", "news", "stories", "contact", "order", "terms", "privacy"]
+PAGES = ["", "products", "services", "news", "stories", "contact", "order", "order/thanks", "terms", "privacy"]
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
          '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">')
@@ -218,10 +218,10 @@ def field(name, label, kind="text", required=True, value="", auto=""):
     return f'<div class="field f-{name}"><label for="f-{name}">{e(label)}</label>{control}</div>'
 
 
-def form_open(kind, t, ok):
+def form_open(kind, t, ok, endpoint="/api/contact"):
     topics = e(json.dumps({k: t("topic_" + k) for k in TOPICS}, ensure_ascii=False))
-    return (f'<form class="form" data-form data-topics="{topics}" data-msg-sending="{e(t("m_sending"))}" data-msg-ok="{e(t(ok))}" '
-            f'data-msg-error="{e(t("m_error"))}" data-msg-preview="{e(t("m_preview"))}">'
+    return (f'<form class="form" data-form data-endpoint="{endpoint}" data-topics="{topics}" data-msg-sending="{e(t("m_sending"))}" data-msg-ok="{e(t(ok))}" '
+            f'data-msg-error="{e(t("m_error"))}" data-msg-preview="{e(t("m_preview"))}" data-msg-redirect="{e(t("m_redirect"))}">'
             f'<input type="hidden" name="kind" value="{kind}">'
             '<div class="hp" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" tabindex="-1" autocomplete="off"></div>')
 
@@ -236,7 +236,7 @@ def contact(lang, t):
 def order(lang, t):
     opts = "".join(f'<option value="{pid}">{name} · {e(t("price_" + pid))}</option>' for pid, name, *_ in PRODUCTS[:2])
     return f"""<header class="page-head"><h1>{e(t("order_title"))}</h1></header>
-{form_open("order", t, "m_order_ok")}
+{form_open("order", t, "m_order_ok", "/api/order")}
 <div class="field"><label for="f-product">{e(t("f_product"))}</label><select id="f-product" name="product" data-product>{opts}</select></div>
 <div class="grid2">{field("first_name", t("f_first"), auto="given-name")}{field("last_name", t("f_last"), auto="family-name")}</div>
 {field("email", t("f_email"), "email", auto="email")}
@@ -248,6 +248,13 @@ def order(lang, t):
 <div class="form-end"><button class="btn" type="submit">{e(t("order_submit"))}</button><p class="form-status" role="status"></p></div></form>"""
 
 
+def thanks(lang, t):
+    msgs = " ".join(f'data-msg-{k}="{e(t("pay_" + k))}"' for k in ("paid", "open", "failed"))
+    return f"""<header class="page-head"><h1>{e(t("thanks_title"))}</h1>
+<p class="pay-status" data-pay-status {msgs} role="status">{e(t("pay_checking"))}</p></header>
+<p><a class="btn ghost" href="/{lang}/order/" data-pay-retry hidden>{e(t("pay_retry"))}</a></p>"""
+
+
 def legal(key):
     def render(lang, t):
         doc = LEGAL[key][lang]
@@ -257,13 +264,13 @@ def legal(key):
 
 
 RENDER = {"": home, "products": products, "services": services, "news": news, "stories": stories,
-          "contact": contact, "order": order, "terms": legal("terms"), "privacy": legal("privacy")}
+          "contact": contact, "order": order, "order/thanks": thanks, "terms": legal("terms"), "privacy": legal("privacy")}
 
 
 def page_title(slug, t):
     if slug == "":
         return f'STRAIT 14 · {t("tagline")}'
-    key = {"order": "order_title", "terms": "terms", "privacy": "privacy"}.get(slug, "nav_" + slug)
+    key = {"order": "order_title", "order/thanks": "thanks_title", "terms": "terms", "privacy": "privacy"}.get(slug, "nav_" + slug)
     return f"{t(key)} · STRAIT 14"
 
 
@@ -279,7 +286,7 @@ def body(lang, slug):
     return f"""<header class="site-head"><a class="brand" href="/{lang}/" aria-label="STRAIT 14">{BRAND}</a>
 <nav class="nav" aria-label="{e(t("nav_label"))}">{nav}</nav><nav class="langs" aria-label="{e(t("lang_label"))}">{langs}</nav></header>
 <div class="ticker" data-ticker data-quotes="{e(json.dumps(q, ensure_ascii=False))}"><span class="ticker-count">01 / {len(q):02d}</span><p class="ticker-text">{e(q[0])}</p></div>
-<main class="main page-{slug or "home"}">{RENDER[slug](lang, t)}</main>
+<main class="main page-{slug.replace("/", "-") or "home"}">{RENDER[slug](lang, t)}</main>
 <footer class="site-foot"><span>© 2026 STRAIT 14 BV · BE 0656.840.844</span>
 <span><a href="/{lang}/terms/">{e(t("terms"))}</a><a href="/{lang}/privacy/">{e(t("privacy"))}</a></span></footer>"""
 
@@ -312,7 +319,7 @@ def build():
             out = DIST / lang / slug / "index.html"
             out.parent.mkdir(parents=True, exist_ok=True)
             out.write_text(full_page(lang, slug), "utf-8")
-            if slug != "order":
+            if not slug.startswith("order"):
                 urls.append(f"<url><loc>{SITE}{url(lang, slug)}</loc></url>")
     (DIST / "index.html").write_text(ROOT_INDEX, "utf-8")
     (DIST / "404.html").write_text(full_page("en", "").replace("<title>", "<title>404 · "), "utf-8")

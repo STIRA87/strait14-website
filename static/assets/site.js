@@ -98,11 +98,46 @@
       data.lang = document.documentElement.lang;
       status.textContent = el.dataset.msgSending;
       button.disabled = true;
-      fetch("/api/contact", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(data) })
-        .then(function (r) { if (!r.ok) throw new Error(r.status); el.reset(); status.textContent = el.dataset.msgOk; })
+      var test = new URLSearchParams(location.search).get("test");
+      if (test) data.test = test;
+      fetch(el.dataset.endpoint || "/api/contact", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(data) })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (res) {
+          if (res.checkout) {               // online payment: remember the payment and go to the checkout page
+            try { sessionStorage.setItem("s14pay", res.id); } catch (e) {}
+            status.textContent = el.dataset.msgRedirect;
+            location.href = res.checkout;
+            return;
+          }
+          el.reset();
+          status.textContent = el.dataset.msgOk;
+        })
         .catch(function () { status.textContent = el.dataset.msgError; })
         .then(function () { button.disabled = false; });
     });
+  }
+
+  // Order confirmation page: asks our server for the status of the payment just made.
+  function payStatus(el) {
+    var id = null, tries = 0;
+    try { id = sessionStorage.getItem("s14pay"); } catch (e) {}
+    var retry = el.closest("main").querySelector("[data-pay-retry]");
+    function show(kind) {
+      el.textContent = el.dataset["msg" + kind];
+      if (retry) retry.hidden = kind !== "Failed";
+    }
+    if (window.S14_PREVIEW || !id) { show("Open"); return; }
+    (function check() {
+      fetch("/api/order-status?id=" + encodeURIComponent(id))
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+          if (res.status === "paid") show("Paid");
+          else if (["failed", "canceled", "expired"].indexOf(res.status) >= 0) show("Failed");
+          else if (++tries < 6) timers.push(setTimeout(check, 2500));
+          else show("Open");
+        })
+        .catch(function () { show("Open"); });
+    })();
   }
 
   S14.init = function (root) {
@@ -112,6 +147,7 @@
     root.querySelectorAll("[data-hero]").forEach(hero);
     root.querySelectorAll("[data-slider]").forEach(slider);
     root.querySelectorAll("[data-form]").forEach(form);
+    root.querySelectorAll("[data-pay-status]").forEach(payStatus);
   };
 
   if (!document.getElementById("mount")) {
