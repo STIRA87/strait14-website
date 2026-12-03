@@ -4,7 +4,8 @@
 //
 //   MOLLIE_LIVE_KEY   secret  live API key (real payments)
 //   MOLLIE_TEST_KEY   secret  test API key (simulated payments)
-//   MOLLIE_TEST_CODE  text    a word of your choice; the order page opened with ?test=<word> uses the test key
+//   MOLLIE_TEST_CODE  text    a word of your choice; the order page opened with ?test=<word> uses the test key,
+//                             and ?test=<word>-live makes a real payment of EUR 1.00 with the live key
 
 import { json, clean, oneLine, validEmail, sendMail } from "../../lib/mail.js";
 
@@ -52,7 +53,11 @@ export async function onRequestPost(context) {
   ];
 
   const testing = Boolean(env.MOLLIE_TEST_KEY && env.MOLLIE_TEST_CODE && d.test === env.MOLLIE_TEST_CODE);
+  // Live check: a real payment through the live key, but for EUR 1.00 instead of the product price.
+  const liveTest = Boolean(env.MOLLIE_LIVE_KEY && env.MOLLIE_TEST_CODE && d.test === env.MOLLIE_TEST_CODE + "-live");
   const key = testing ? env.MOLLIE_TEST_KEY : env.MOLLIE_LIVE_KEY;
+  const amount = liveTest ? "1.00" : product.price;
+  const tag = testing ? "[TEST] " : liveTest ? "[LIVE TEST EUR 1] " : "";
 
   if (!key) { // online payment not switched on: send the order as a request
     try {
@@ -69,8 +74,8 @@ export async function onRequestPost(context) {
     method: "POST",
     headers: { authorization: `Bearer ${key}`, "content-type": "application/json" },
     body: JSON.stringify({
-      amount: { currency: "EUR", value: product.price },
-      description: `STRAIT 14 ${product.name} - ${ref}`,
+      amount: { currency: "EUR", value: amount },
+      description: `STRAIT 14 ${product.name}${liveTest ? " (live test)" : ""} - ${ref}`,
       redirectUrl: `${origin}/${lang}/order/thanks/`,
       webhookUrl: `${origin}/api/mollie-webhook`,
       locale: LOCALES[lang],
@@ -86,8 +91,8 @@ export async function onRequestPost(context) {
   // Tell the owner an order was started, without making the customer wait for it.
   context.waitUntil(sendMail(env, {
     replyTo: email,
-    subject: `${testing ? "[TEST] " : ""}Order started: ${product.name} - ${order.company} (${ref})`,
-    text: [...lines, "", `Payment: ${payment.id}, awaiting payment`].join("\n"),
+    subject: `${tag}Order started: ${product.name} - ${order.company} (${ref})`,
+    text: [...lines, "", `Payment: ${payment.id}, awaiting payment of EUR ${amount}`].join("\n"),
   }).catch((err) => console.error(err)));
 
   return json({ ok: true, id: payment.id, checkout: payment._links.checkout.href });
