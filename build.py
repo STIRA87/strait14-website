@@ -153,7 +153,7 @@ def home(lang, t):
         outs.append(f'<div class="callout{" from-right" if right else ""}" data-key="{k}" style="{pos}">'
                     f'<h2>{e(t("c_" + k + "_title"))}</h2><p>{e(t("c_" + k + "_text"))}</p>{src}</div>')
     return f"""<section class="hero" data-hero>
-<div class="callouts"><p class="hint">{e(t("hint"))}</p>{"".join(outs)}</div>
+<div class="callouts">{"".join(outs)}</div>
 {logo(t)}
 <div class="subs"><div class="sub" data-key="ai" style="--x:{(510 + 21.5) / 970 * 100:.3f}%"><p>{e(t("c_ai_title"))}</p></div></div>
 </section>"""
