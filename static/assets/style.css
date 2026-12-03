@@ -57,12 +57,11 @@ a { color: inherit; }
 .page-home { display: flex; align-items: center; }
 .hero { width: 100%; max-width: 60rem; margin: 0 auto; container-type: inline-size; }
 .callouts { position: relative; height: 10.5rem; }
-.hint { position: absolute; inset: auto 0 1.5rem; text-align: center; font: 400 .74rem/1 var(--font-mono); letter-spacing: .1em; text-indent: .1em; text-transform: uppercase; color: var(--muted); transition: opacity .25s; }
-.hero.has-active .hint { opacity: 0; }
 /* The lead is one element: it runs from the top of the text down to just above the letter (80 of the logo's 970 units). */
 .callout { position: absolute; bottom: .6rem; left: var(--x); width: min(24rem, 100% - var(--x)); padding: 0 0 .2rem .9rem; opacity: 0; visibility: hidden; transition: opacity .25s, visibility .25s; }
 .callout.from-right { left: auto; right: calc(100% - var(--x)); width: min(24rem, var(--x)); padding: 0 .9rem .2rem 0; text-align: right; }
-.callout::before { content: ""; position: absolute; top: 0; bottom: calc(-8.25cqw - .6rem); left: -1px; width: 2px; background: var(--accent); }
+.callout::before { content: ""; position: absolute; top: 0; bottom: calc(-8.25cqw - .6rem); left: -1px; width: 2px; background: var(--accent); transform: scaleY(0); transform-origin: bottom; transition: transform .45s ease-out; }
+.callout.is-active::before, .sub.is-active::before { transform: scaleY(1); }
 .callout.from-right::before { left: auto; right: -1px; }
 .callout.is-active { opacity: 1; visibility: visible; transform: none; }
 .callout h2 { font: 500 .74rem/1 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-bottom: .5rem; }
@@ -97,7 +96,12 @@ a { color: inherit; }
 .sub { position: absolute; top: .5rem; left: var(--x); transform: translateX(-50%); opacity: 0; visibility: hidden; transition: opacity .25s, visibility .25s; }
 .sub.is-active { opacity: 1; visibility: visible; }
 .sub p { font: 500 clamp(.9rem, 1.8vw, 1.15rem)/1 var(--font-mono); letter-spacing: .42em; text-indent: .42em; text-transform: uppercase; color: var(--accent); white-space: nowrap; }
-.sub::before { content: ""; position: absolute; left: calc(50% - 1px); bottom: calc(100% + .35rem); width: 2px; height: calc(4.64cqw + .15rem); background: var(--accent); }
+.sub::before { content: ""; position: absolute; left: calc(50% - 1px); bottom: calc(100% + .35rem); width: 2px; height: calc(4.64cqw + .15rem); background: var(--accent); transform: scaleY(0); transform-origin: top; transition: transform .45s ease-out; }
+/* Typing: the untyped rest keeps its place but is transparent; the caret takes no room. */
+.rest { color: transparent; user-select: none; }
+.caret { position: relative; }
+.is-typing > .caret::after { content: ""; position: absolute; left: 2px; bottom: .1em; width: .5em; height: 1em; background: var(--accent); animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
 
 /* ---- product and service cards */
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(15.5rem, 1fr)); max-width: 64rem; margin: 0 auto; border: 1px solid var(--line); }
@@ -204,4 +208,5 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); ou
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01ms !important; }
   .logo .traces .pulse, .logo .brackets .scan { animation: none; stroke: none; }
+  .is-typing > .caret::after { animation: none; }
 }
