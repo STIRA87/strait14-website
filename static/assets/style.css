@@ -165,7 +165,7 @@ a { color: inherit; }
 
 /* ---- forms */
 .form { display: grid; gap: 1.1rem; max-width: 44rem; }
-.grid2, .grid3 { display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
+.grid2, .grid3 { display: grid; gap: 1.1rem; align-items: end; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
 .grid3 { grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); }
 .field { display: grid; gap: .4rem; min-width: 0; }
 .field label { font: 400 .74rem/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
@@ -173,6 +173,15 @@ input[type="text"], input[type="email"], input:not([type]), select, textarea { w
 textarea { resize: vertical; }
 input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: -1px; border-color: var(--accent); }
 .hp { position: absolute; left: -9999px; }
+.choice { display: grid; gap: .6rem; margin: 0; padding: 1rem 1.25rem; border: 1px solid var(--off); min-width: 0; }
+.choice legend { padding: 0 .4rem; font: 400 .74rem/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.choice p { color: var(--muted); font-size: .92rem; }
+.sum { display: grid; font-variant-numeric: tabular-nums; }
+.sum div { display: flex; justify-content: space-between; gap: 1rem; padding: .45rem 0; border-top: 1px solid var(--line); }
+.sum div:first-child { border-top: 0; }
+.sum div:last-child { font-weight: 600; border-top-color: var(--ink); }
+.sum dt { color: var(--muted); }
+.sum div:last-child dt { color: var(--ink); }
 .note { padding: 1.1rem 1.25rem; background: var(--mist); border-left: 2px solid var(--accent); }
 .note h2 { font: 500 .74rem/1 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; margin-bottom: .5rem; }
 .note p { color: var(--muted); max-width: 65ch; }

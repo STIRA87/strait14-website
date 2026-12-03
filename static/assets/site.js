@@ -77,6 +77,49 @@
     timers.push(setInterval(function () { if (!paused) go(i + 1); }, 6000));
   }
 
+  // Order page: fills in the offer number from the link and shows what the offer covers.
+  function offerSummary(el, status) {
+    var box = el.querySelector("[data-offer-summary]");
+    if (!box) return;
+    var offer = el.querySelector("#f-offer"), email = el.querySelector("#f-email"), info = null;
+    var lang = document.documentElement.lang || "en";
+    var linked = new URLSearchParams(S14.search != null ? S14.search : location.search).get("offer");
+    if (linked) offer.value = linked;
+    function money(n) {
+      try { return new Intl.NumberFormat(lang, { style: "currency", currency: "EUR" }).format(n); } catch (e) { return "€" + n; }
+    }
+    function day(iso) {
+      try { return new Date(iso + "T00:00:00Z").toLocaleDateString(lang, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }); } catch (e) { return iso; }
+    }
+    function set(key, value) { box.querySelector('[data-sum="' + key + '"]').textContent = value; }
+    function paint() {
+      box.hidden = !info;
+      if (!info) return;
+      var choice = el.querySelector('input[name="maintenance"]:checked');
+      var extra = info.maintenance[choice ? choice.value : "none"] || 0;
+      set("product", info.product);
+      set("price", money(info.price));
+      set("valid", day(info.expires));
+      set("maint", money(extra));
+      set("total", money(info.price + extra));
+    }
+    function load() {
+      if (window.S14_PREVIEW || !offer.value.trim() || !email.value.trim() || !email.validity.valid) { info = null; paint(); return; }
+      fetch("/api/offer-check?offer=" + encodeURIComponent(offer.value.trim()) + "&email=" + encodeURIComponent(email.value.trim()))
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+          info = res.ok ? res : null;
+          status.textContent = res.ok ? "" : (res.error === "offer_expired" ? el.dataset.msgOfferExpired : res.error === "offer_invalid" ? el.dataset.msgOfferInvalid : "");
+          paint();
+        })
+        .catch(function () {});
+    }
+    offer.addEventListener("change", load);
+    email.addEventListener("change", load);
+    el.querySelectorAll('input[name="maintenance"]').forEach(function (r) { r.addEventListener("change", paint); });
+    load();
+  }
+
   function form(el) {
     var status = el.querySelector(".form-status");
     var button = el.querySelector("button[type=submit]");
@@ -85,6 +128,7 @@
       var wanted = new URLSearchParams(S14.search != null ? S14.search : location.search).get("product");
       if (wanted && product.querySelector('option[value="' + wanted + '"]')) product.value = wanted;
     }
+    offerSummary(el, status);
     var topic = el.querySelector("#f-topic");
     if (topic) {
       var key = new URLSearchParams(S14.search != null ? S14.search : location.search).get("topic");
@@ -101,7 +145,12 @@
       var test = new URLSearchParams(location.search).get("test");
       if (test) data.test = test;
       fetch(el.dataset.endpoint || "/api/contact", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(data) })
-        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (r) {
+          return r.json().catch(function () { return {}; }).then(function (res) {
+            if (!r.ok) { var err = new Error(res.error || r.status); err.code = res.error; throw err; }
+            return res;
+          });
+        })
         .then(function (res) {
           if (res.checkout) {               // online payment: remember the payment and go to the checkout page
             try { sessionStorage.setItem("s14pay", res.id); } catch (e) {}
@@ -112,7 +161,11 @@
           el.reset();
           status.textContent = el.dataset.msgOk;
         })
-        .catch(function () { status.textContent = el.dataset.msgError; })
+        .catch(function (err) {      // a specific message where the form has one (e.g. data-msg-offer-expired), else the general one
+          var key = err && err.code ? "msg" + String(err.code).replace(/(^|_)([a-z])/g, function (m, a, b) { return b.toUpperCase(); }) : "";
+          status.textContent = (key && el.dataset[key]) || el.dataset.msgError;
+          try { if (window.turnstile) window.turnstile.reset(); } catch (e) {}
+        })
         .then(function () { button.disabled = false; });
     });
   }

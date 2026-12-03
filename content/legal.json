@@ -1,11 +1,11 @@
 {
   "terms": {
     "en": {
-      "updated": "Last updated: 2 December 2026",
+      "updated": "Last updated: 3 December 2026",
       "sections": [
         ["1. Who we are", "STRAIT 14 BV, Olmenlei 63, 2980 Zoersel, Belgium. Company and VAT number BE 0656.840.844, RPR Antwerp, Antwerp division. Email: info@strait14.com."],
         ["2. Scope", "These terms apply to every offer, order and agreement between STRAIT 14 BV and its customers. Our offer is aimed at businesses and professionals. Deviations are valid only if we have agreed to them in writing."],
-        ["3. Orders", "An order placed through this website is a request to buy. The agreement is concluded when we confirm your order by email."],
+        ["3. Offers and orders", "A request through this website results in a written offer sent by email. An offer is valid for 7 days. The agreement is concluded when you accept the offer and these terms on the order page and complete the payment."],
         ["4. Prices and payment", "Prices on this website are in euro and include Belgian VAT unless stated otherwise. Invoices are payable by the date stated on the invoice. Hardware is delivered after full payment unless we agree otherwise."],
         ["5. Delivery and ownership", "Delivery times are given in the order confirmation and are indicative. Risk passes to the customer on delivery. Goods remain our property until they are paid in full."],
         ["6. Warranty", "Hardware is covered by the warranty of its manufacturer. Please report visible defects or transport damage to us without delay after delivery."],
@@ -17,11 +17,11 @@
       ]
     },
     "fr": {
-      "updated": "Dernière mise à jour : 2 décembre 2026",
+      "updated": "Dernière mise à jour : 3 décembre 2026",
       "sections": [
         ["1. Qui sommes-nous", "STRAIT 14 BV, Olmenlei 63, 2980 Zoersel, Belgique. Numéro d'entreprise et de TVA BE 0656.840.844, RPM Anvers, division Anvers. E-mail : info@strait14.com."],
         ["2. Champ d'application", "Les présentes conditions s'appliquent à toute offre, commande et convention entre STRAIT 14 BV et ses clients. Notre offre s'adresse aux entreprises et aux professionnels. Toute dérogation n'est valable que si nous l'avons acceptée par écrit."],
-        ["3. Commandes", "Une commande passée via ce site est une demande d'achat. Le contrat est conclu lorsque nous confirmons votre commande par e-mail."],
+        ["3. Offres et commandes", "Une demande via ce site donne lieu à une offre écrite envoyée par e-mail. Une offre est valable 7 jours. Le contrat est conclu lorsque vous acceptez l'offre et les présentes conditions sur la page de commande et que vous effectuez le paiement."],
         ["4. Prix et paiement", "Les prix affichés sur ce site sont en euros et incluent la TVA belge, sauf mention contraire. Les factures sont payables à la date indiquée sur la facture. Le matériel est livré après paiement intégral, sauf accord contraire."],
         ["5. Livraison et propriété", "Les délais de livraison figurent dans la confirmation de commande et sont indicatifs. Le risque est transféré au client à la livraison. Les biens restent notre propriété jusqu'à leur paiement intégral."],
         ["6. Garantie", "Le matériel est couvert par la garantie de son fabricant. Veuillez nous signaler sans délai après la livraison tout défaut apparent ou dommage de transport."],
@@ -33,11 +33,11 @@
       ]
     },
     "nl": {
-      "updated": "Laatst bijgewerkt: 2 december 2026",
+      "updated": "Laatst bijgewerkt: 3 december 2026",
       "sections": [
         ["1. Wie wij zijn", "STRAIT 14 BV, Olmenlei 63, 2980 Zoersel, België. Ondernemings- en btw-nummer BE 0656.840.844, RPR Antwerpen, afdeling Antwerpen. E-mail: info@strait14.com."],
         ["2. Toepassingsgebied", "Deze voorwaarden gelden voor elk aanbod, elke bestelling en elke overeenkomst tussen STRAIT 14 BV en haar klanten. Ons aanbod richt zich tot ondernemingen en professionelen. Afwijkingen gelden alleen als wij ze schriftelijk hebben aanvaard."],
-        ["3. Bestellingen", "Een bestelling via deze website is een aanvraag tot aankoop. De overeenkomst komt tot stand wanneer wij uw bestelling per e-mail bevestigen."],
+        ["3. Offertes en bestellingen", "Een aanvraag via deze website leidt tot een schriftelijke offerte per e-mail. Een offerte is 7 dagen geldig. De overeenkomst komt tot stand wanneer u de offerte en deze voorwaarden aanvaardt op de bestelpagina en de betaling uitvoert."],
         ["4. Prijzen en betaling", "De prijzen op deze website zijn in euro en inclusief Belgische btw, tenzij anders vermeld. Facturen zijn betaalbaar op de datum die op de factuur staat. Hardware wordt geleverd na volledige betaling, tenzij anders overeengekomen."],
         ["5. Levering en eigendom", "Levertermijnen staan in de orderbevestiging en zijn indicatief. Het risico gaat bij levering over op de klant. De goederen blijven onze eigendom tot ze volledig betaald zijn."],
         ["6. Garantie", "Hardware valt onder de garantie van de fabrikant. Meld zichtbare gebreken of transportschade onverwijld na de levering."],
@@ -51,40 +51,40 @@
   },
   "privacy": {
     "en": {
-      "updated": "Last updated: 2 December 2026",
+      "updated": "Last updated: 3 December 2026",
       "sections": [
         ["1. Who is responsible", "STRAIT 14 BV, Olmenlei 63, 2980 Zoersel, Belgium (BE 0656.840.844) is the controller of the personal data collected through this website. Questions: info@strait14.com."],
-        ["2. What we collect", "Contact form: your name, email address, topic and message.", "Order form: your name, email address, company, VAT number, address and the product you chose.", "Technical data: our hosting provider processes IP addresses and basic request data to deliver and protect the website."],
+        ["2. What we collect", "Contact form: your name, email address, topic and message.", "Offer request and order forms: your name, email address, company, VAT number, address and the product you chose.", "Technical data: our hosting provider processes IP addresses and basic request data to deliver and protect the website."],
         ["3. Why we use it", "To answer your question or request, on the basis of our legitimate interest in replying to you and of steps taken at your request before a contract.", "To handle orders, deliveries and invoices, on the basis of our contract with you.", "To meet our accounting and tax obligations, on the basis of the law."],
         ["4. Who receives it", "We share data only with the providers we need to run this website and our business: Cloudflare (website hosting), Amazon Web Services (email) and Mollie (online payments). When you pay online, Mollie receives your order details and processes your payment data; we never see your card number. They act on our instructions. Where a provider processes data outside the European Economic Area, this happens under safeguards recognised by the GDPR, such as standard contractual clauses. We never sell personal data."],
         ["5. How long we keep it", "Messages are kept for as long as needed to handle your request and any follow-up. Order and invoice data are kept for the period required by Belgian accounting and tax law."],
-        ["6. Cookies", "This website does not use advertising or tracking cookies. It stores one small entry in your browser for the length of your visit, to remember which banner quote is on show. It disappears when you close the tab."],
+        ["6. Cookies", "This website does not use advertising or tracking cookies. It stores one small entry in your browser for the length of your visit, to remember which banner quote is on show. It disappears when you close the tab.", "The offer request form uses Cloudflare Turnstile to check that it is submitted by a person. For this, Cloudflare processes technical data from your browser."],
         ["7. Your rights", "You can ask us for access to your data, for its correction or erasure, for restriction of its use or for a copy to take elsewhere, and you can object to its use. Email info@strait14.com.", "You can also lodge a complaint with the Belgian Data Protection Authority, Drukpersstraat 35, 1000 Brussels, www.dataprotectionauthority.be."],
         ["8. Changes", "We may update this policy. The date at the top shows the latest version."]
       ]
     },
     "fr": {
-      "updated": "Dernière mise à jour : 2 décembre 2026",
+      "updated": "Dernière mise à jour : 3 décembre 2026",
       "sections": [
         ["1. Responsable du traitement", "STRAIT 14 BV, Olmenlei 63, 2980 Zoersel, Belgique (BE 0656.840.844) est responsable du traitement des données personnelles collectées via ce site. Questions : info@strait14.com."],
-        ["2. Données collectées", "Formulaire de contact : votre nom, adresse e-mail, sujet et message.", "Formulaire de commande : votre nom, adresse e-mail, entreprise, numéro de TVA, adresse et le produit choisi.", "Données techniques : notre hébergeur traite les adresses IP et des données de requête de base pour fournir et protéger le site."],
+        ["2. Données collectées", "Formulaire de contact : votre nom, adresse e-mail, sujet et message.", "Formulaires de demande d'offre et de commande : votre nom, adresse e-mail, entreprise, numéro de TVA, adresse et le produit choisi.", "Données techniques : notre hébergeur traite les adresses IP et des données de requête de base pour fournir et protéger le site."],
         ["3. Finalités", "Répondre à votre question ou demande, sur la base de notre intérêt légitime à vous répondre et de mesures précontractuelles prises à votre demande.", "Traiter les commandes, les livraisons et les factures, sur la base du contrat qui nous lie.", "Respecter nos obligations comptables et fiscales, sur la base de la loi."],
         ["4. Destinataires", "Nous ne partageons les données qu'avec les prestataires nécessaires au fonctionnement de ce site et de notre activité : Cloudflare (hébergement du site), Amazon Web Services (e-mail) et Mollie (paiements en ligne). Lorsque vous payez en ligne, Mollie reçoit les détails de votre commande et traite vos données de paiement ; nous ne voyons jamais votre numéro de carte. Ils agissent sur nos instructions. Lorsqu'un prestataire traite des données en dehors de l'Espace économique européen, cela se fait avec des garanties reconnues par le RGPD, telles que les clauses contractuelles types. Nous ne vendons jamais de données personnelles."],
         ["5. Durée de conservation", "Les messages sont conservés aussi longtemps que nécessaire pour traiter votre demande et son suivi. Les données de commande et de facturation sont conservées pendant la durée imposée par la législation comptable et fiscale belge."],
-        ["6. Cookies", "Ce site n'utilise pas de cookies publicitaires ni de suivi. Il enregistre une petite entrée dans votre navigateur pendant la durée de votre visite, pour retenir la citation affichée dans le bandeau. Elle disparaît à la fermeture de l'onglet."],
+        ["6. Cookies", "Ce site n'utilise pas de cookies publicitaires ni de suivi. Il enregistre une petite entrée dans votre navigateur pendant la durée de votre visite, pour retenir la citation affichée dans le bandeau. Elle disparaît à la fermeture de l'onglet.", "Le formulaire de demande d'offre utilise Cloudflare Turnstile pour vérifier qu'il est envoyé par une personne. À cette fin, Cloudflare traite des données techniques de votre navigateur."],
         ["7. Vos droits", "Vous pouvez nous demander l'accès à vos données, leur rectification ou leur effacement, la limitation de leur utilisation ou une copie à emporter, et vous pouvez vous opposer à leur utilisation. Écrivez à info@strait14.com.", "Vous pouvez également introduire une réclamation auprès de l'Autorité de protection des données, rue de la Presse 35, 1000 Bruxelles, www.autoriteprotectiondonnees.be."],
         ["8. Modifications", "Nous pouvons mettre à jour cette politique. La date en haut de page indique la dernière version."]
       ]
     },
     "nl": {
-      "updated": "Laatst bijgewerkt: 2 december 2026",
+      "updated": "Laatst bijgewerkt: 3 december 2026",
       "sections": [
         ["1. Wie is verantwoordelijk", "STRAIT 14 BV, Olmenlei 63, 2980 Zoersel, België (BE 0656.840.844) is de verwerkingsverantwoordelijke voor de persoonsgegevens die via deze website worden verzameld. Vragen: info@strait14.com."],
-        ["2. Wat wij verzamelen", "Contactformulier: uw naam, e-mailadres, onderwerp en bericht.", "Bestelformulier: uw naam, e-mailadres, bedrijf, btw-nummer, adres en het gekozen product.", "Technische gegevens: onze hostingprovider verwerkt IP-adressen en basisgegevens van verzoeken om de website te leveren en te beveiligen."],
+        ["2. Wat wij verzamelen", "Contactformulier: uw naam, e-mailadres, onderwerp en bericht.", "Offerte- en bestelformulier: uw naam, e-mailadres, bedrijf, btw-nummer, adres en het gekozen product.", "Technische gegevens: onze hostingprovider verwerkt IP-adressen en basisgegevens van verzoeken om de website te leveren en te beveiligen."],
         ["3. Waarom wij ze gebruiken", "Om uw vraag of verzoek te beantwoorden, op basis van ons gerechtvaardigd belang om u te antwoorden en van stappen die op uw verzoek vóór een overeenkomst worden genomen.", "Om bestellingen, leveringen en facturen af te handelen, op basis van onze overeenkomst met u.", "Om onze boekhoudkundige en fiscale verplichtingen na te komen, op basis van de wet."],
         ["4. Wie ze ontvangt", "Wij delen gegevens alleen met de dienstverleners die nodig zijn om deze website en ons bedrijf te laten werken: Cloudflare (hosting van de website), Amazon Web Services (e-mail) en Mollie (onlinebetalingen). Wanneer u online betaalt, ontvangt Mollie uw bestelgegevens en verwerkt het uw betaalgegevens; wij zien uw kaartnummer nooit. Zij handelen op onze instructies. Wanneer een dienstverlener gegevens buiten de Europese Economische Ruimte verwerkt, gebeurt dat met waarborgen die de AVG erkent, zoals standaardcontractbepalingen. Wij verkopen nooit persoonsgegevens."],
         ["5. Hoe lang wij ze bewaren", "Berichten worden bewaard zolang dat nodig is om uw verzoek en de opvolging ervan af te handelen. Bestel- en factuurgegevens worden bewaard gedurende de termijn die de Belgische boekhoud- en belastingwetgeving oplegt."],
-        ["6. Cookies", "Deze website gebruikt geen advertentie- of trackingcookies. Ze bewaart tijdens uw bezoek één kleine vermelding in uw browser om te onthouden welk citaat in de banner wordt getoond. Die verdwijnt wanneer u het tabblad sluit."],
+        ["6. Cookies", "Deze website gebruikt geen advertentie- of trackingcookies. Ze bewaart tijdens uw bezoek één kleine vermelding in uw browser om te onthouden welk citaat in de banner wordt getoond. Die verdwijnt wanneer u het tabblad sluit.", "Het offerteformulier gebruikt Cloudflare Turnstile om te controleren of het door een persoon wordt verzonden. Daarvoor verwerkt Cloudflare technische gegevens van uw browser."],
         ["7. Uw rechten", "U kunt ons vragen om inzage in uw gegevens, om verbetering of verwijdering ervan, om beperking van het gebruik of om een kopie om mee te nemen, en u kunt bezwaar maken tegen het gebruik. Mail naar info@strait14.com.", "U kunt ook een klacht indienen bij de Gegevensbeschermingsautoriteit, Drukpersstraat 35, 1000 Brussel, www.gegevensbeschermingsautoriteit.be."],
         ["8. Wijzigingen", "Wij kunnen dit beleid bijwerken. De datum bovenaan toont de laatste versie."]
       ]
