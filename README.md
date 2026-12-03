@@ -40,11 +40,12 @@ python3 -m http.server -d dist 8000
 - [ ] Self-host the IBM Plex fonts instead of loading them from Google Fonts
 - [ ] Native-speaker check of the French and Dutch text
 
-## Online payment (Mollie)
+## Offers, orders and payment
 
-- `functions/api/order.js` creates the payment and returns the checkout address; prices are set there, on the server.
-- `functions/api/mollie-webhook.js` is called by Mollie when a payment changes status and emails the result.
-- `functions/api/order-status.js` lets the confirmation page show the result.
-- Variables: `MOLLIE_LIVE_KEY` (secret), `MOLLIE_TEST_KEY` (secret), `MOLLIE_TEST_CODE` (text). Without a live key, normal visitors get the email order request instead of a checkout.
-- Test on the live site: open `/en/order/?product=isaac&test=<MOLLIE_TEST_CODE>`.
-- If a price changes, change it in `content/text.json` (display) and in `functions/api/order.js` (amount charged).
+1. **Offer request** (`/offer/`, `functions/api/offer.js`): the visitor fills in their details. The site creates an offer number and emails `[Offer request] <number>` to the owner, one `Field: value` per line. The owner's software sends the offer to the customer, with the `Order link` from that email.
+2. **Order** (`/order/`, `functions/api/order.js`): the customer enters the offer number and the email address the offer was sent to, chooses a maintenance contract (none, monthly +80, annual +800), accepts the terms and the offer, and goes to Mollie's checkout. The owner gets `[Order started] <number>`.
+3. **Payment** (`functions/api/mollie-webhook.js`): Mollie reports the result and the owner gets `[Payment paid] <number>` (or `failed`, `canceled`, `expired`) with the same fields plus the amount paid.
+
+- Offer numbers are signed, not stored (`lib/offer.js`): product, price and last valid day are inside the number, valid 7 days, tied to the customer's email address. Product prices, maintenance amounts and validity are set at the top of `lib/offer.js`; displayed prices are in `content/text.json`.
+- Variables: `OFFER_SECRET` (secret), `MOLLIE_LIVE_KEY` (secret), `MOLLIE_TEST_KEY` (secret), `MOLLIE_TEST_CODE` (text), `TURNSTILE_SITE_KEY` (text), `TURNSTILE_SECRET_KEY` (secret).
+- Test payments on the live site: open the order link with `&test=<MOLLIE_TEST_CODE>` added; `&test=<MOLLIE_TEST_CODE>-live` makes a real payment of 1 euro.

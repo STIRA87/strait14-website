@@ -14,3 +14,9 @@ MOLLIE_LIVE_KEY=live_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 MOLLIE_TEST_KEY=test_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 # A word of your choice. Opening the order page with ?test=<this word> uses the test key.
 MOLLIE_TEST_CODE=choose-a-word
+
+# Offer numbers. A long random text (40+ characters). Changing it makes all open offers invalid.
+OFFER_SECRET=replace-with-a-long-random-text
+# Human check on the offer form (Cloudflare Turnstile). Site key is public, secret key is not.
+TURNSTILE_SITE_KEY=0x0000000000000000000000
+TURNSTILE_SECRET_KEY=0x00000000000000000000000000000000000

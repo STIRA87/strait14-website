@@ -7,6 +7,7 @@
 Text lives in content/*.json. Each entry in text.json is [English, French, Dutch].
 """
 import json
+import os
 import shutil
 import sys
 from html import escape as e
@@ -16,8 +17,8 @@ ROOT = Path(__file__).parent
 DIST = ROOT / "dist"
 SITE = "https://strait14.com"
 LANGS = ["en", "fr", "nl"]
-NAV = ["products", "services", "news", "stories", "contact"]
-PAGES = ["", "products", "services", "news", "stories", "contact", "order", "order/thanks", "terms", "privacy"]
+NAV = ["products", "services", "news", "stories", "order", "contact"]
+PAGES = ["", "products", "services", "news", "stories", "contact", "offer", "order", "order/thanks", "terms", "privacy"]
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
          '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">')
@@ -31,6 +32,8 @@ TEXT, QUOTES, NEWS, STORIES, LEGAL = (load(n + ".json") for n in ("text", "quote
 # Header logo: static/assets/logo.svg, inlined so it inherits the text colour.
 BRAND = (ROOT / "static/assets/logo.svg").read_text("utf-8").strip().replace("<svg ", '<svg class="brand-logo" aria-hidden="true" ', 1)
 TOPICS = ["albert", "consulting", "maintenance", "hardware"]
+# Public key of the human check on the offer form; set as a variable in Cloudflare. Without it the check is left out.
+TURNSTILE_SITE_KEY = os.environ.get("TURNSTILE_SITE_KEY", "")
 MONTHS = {
     "en": "January February March April May June July August September October November December".split(),
     "fr": "janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split(),
@@ -163,7 +166,7 @@ def products(lang, t):
             rows = [("VRAM", f"{specs[0]} {gb}"), ("RAM", f"{specs[1]} {gb}"), ("SSD", f"{specs[2]} {tb}"), ("HD", f"{specs[3]} {tb}")]
             spec = '<dl class="specs">' + "".join(f"<div><dt>{a}</dt><dd>{e(b)}</dd></div>" for a, b in rows) + "</dl>"
             price = f'<p class="price">{e(t("price_" + pid))}</p>'
-            cta = f'<a class="btn" href="/{lang}/order/?product={pid}">{e(t("order_now"))}</a>'
+            cta = f'<a class="btn" href="/{lang}/offer/?product={pid}">{e(t("request_offer"))}</a>'
         else:
             spec = f'<p class="specs-note">{e(t("p_albert_hw"))}</p>'
             price = ""
@@ -221,7 +224,8 @@ def field(name, label, kind="text", required=True, value="", auto=""):
 def form_open(kind, t, ok, endpoint="/api/contact"):
     topics = e(json.dumps({k: t("topic_" + k) for k in TOPICS}, ensure_ascii=False))
     return (f'<form class="form" data-form data-endpoint="{endpoint}" data-topics="{topics}" data-msg-sending="{e(t("m_sending"))}" data-msg-ok="{e(t(ok))}" '
-            f'data-msg-error="{e(t("m_error"))}" data-msg-preview="{e(t("m_preview"))}" data-msg-redirect="{e(t("m_redirect"))}">'
+            f'data-msg-error="{e(t("m_error"))}" data-msg-preview="{e(t("m_preview"))}" data-msg-redirect="{e(t("m_redirect"))}" '
+            f'data-msg-offer-invalid="{e(t("m_offer_invalid"))}" data-msg-offer-expired="{e(t("m_offer_expired"))}" data-msg-human="{e(t("m_human"))}">'
             f'<input type="hidden" name="kind" value="{kind}">'
             '<div class="hp" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" tabindex="-1" autocomplete="off"></div>')
 
@@ -233,18 +237,37 @@ def contact(lang, t):
 <div class="form-end"><button class="btn" type="submit">{e(t("f_send"))}</button><p class="form-status" role="status"></p></div></form>"""
 
 
-def order(lang, t):
+def offer(lang, t):
+    """Offer request form: who the offer is for."""
     opts = "".join(f'<option value="{pid}">{name} · {e(t("price_" + pid))}</option>' for pid, name, *_ in PRODUCTS[:2])
-    return f"""<header class="page-head"><h1>{e(t("order_title"))}</h1></header>
-{form_open("order", t, "m_order_ok", "/api/order")}
+    human = f'<div class="cf-turnstile" data-sitekey="{e(TURNSTILE_SITE_KEY)}" data-language="{lang}"></div>' if TURNSTILE_SITE_KEY else ""
+    return f"""<header class="page-head"><h1>{e(t("offer_title"))}</h1><p>{e(t("offer_lead"))}</p></header>
+{form_open("offer", t, "m_offer_ok", "/api/offer")}
 <div class="field"><label for="f-product">{e(t("f_product"))}</label><select id="f-product" name="product" data-product>{opts}</select></div>
 <div class="grid2">{field("first_name", t("f_first"), auto="given-name")}{field("last_name", t("f_last"), auto="family-name")}</div>
 {field("email", t("f_email"), "email", auto="email")}
 <div class="grid2">{field("company", t("f_company"), auto="organization")}{field("vat", t("f_vat"), required=False)}</div>
 {field("street", t("f_street"), auto="street-address")}
 <div class="grid3">{field("postal_code", t("f_postal"), auto="postal-code")}{field("city", t("f_city"), auto="address-level2")}{field("country", t("f_country"), value=t("f_country_default"), auto="country-name")}</div>
-<aside class="note"><h2>{e(t("order_pay_title"))}</h2><p>{e(t("order_pay_text"))}</p></aside>
+{human}
+<div class="form-end"><button class="btn" type="submit">{e(t("offer_submit"))}</button><p class="form-status" role="status"></p></div></form>"""
+
+
+def order(lang, t):
+    """Order form: offer number, maintenance choice, two acceptances, then payment."""
+    choices = "".join(
+        f'<label class="check"><input id="f-maint-{k}" name="maintenance" type="radio" value="{k}"{" checked" if k == "none" else ""}> <span>{e(t("maint_" + k))}</span></label>'
+        for k in ("none", "monthly", "annual"))
+    rows = "".join(f'<div><dt>{e(t(label))}</dt><dd data-sum="{k}"></dd></div>' for k, label in
+                   (("product", "f_product"), ("price", "sum_price"), ("valid", "sum_valid"), ("maint", "sum_maint"), ("total", "sum_total")))
+    return f"""<header class="page-head"><h1>{e(t("order_title"))}</h1><p>{e(t("order_lead"))}</p></header>
+{form_open("order", t, "m_order_ok", "/api/order")}
+<div class="grid2">{field("offer", t("f_offer"))}{field("email", t("f_offer_email"), "email", auto="email")}</div>
+<fieldset class="choice"><legend>{e(t("f_maint"))}</legend>{choices}<p>{e(t("maint_hint"))}</p></fieldset>
+<aside class="note" data-offer-summary hidden><dl class="sum">{rows}</dl></aside>
 <label class="check"><input id="f-accept" name="accept" type="checkbox" value="yes" required> <span>{e(t("f_accept"))} <a href="/{lang}/terms/">{e(t("terms"))}</a></span></label>
+<label class="check"><input id="f-accept-offer" name="accept_offer" type="checkbox" value="yes" required> <span>{e(t("f_accept_offer"))}</span></label>
+<aside class="note"><h2>{e(t("order_pay_title"))}</h2><p>{e(t("order_pay_text"))}</p></aside>
 <div class="form-end"><button class="btn" type="submit">{e(t("order_submit"))}</button><p class="form-status" role="status"></p></div></form>"""
 
 
@@ -264,13 +287,13 @@ def legal(key):
 
 
 RENDER = {"": home, "products": products, "services": services, "news": news, "stories": stories,
-          "contact": contact, "order": order, "order/thanks": thanks, "terms": legal("terms"), "privacy": legal("privacy")}
+          "contact": contact, "offer": offer, "order": order, "order/thanks": thanks, "terms": legal("terms"), "privacy": legal("privacy")}
 
 
 def page_title(slug, t):
     if slug == "":
         return f'STRAIT 14 · {t("tagline")}'
-    key = {"order": "order_title", "order/thanks": "thanks_title", "terms": "terms", "privacy": "privacy"}.get(slug, "nav_" + slug)
+    key = {"offer": "offer_title", "order": "order_title", "order/thanks": "thanks_title", "terms": "terms", "privacy": "privacy"}.get(slug, "nav_" + slug)
     return f"{t(key)} · STRAIT 14"
 
 
@@ -298,9 +321,11 @@ def full_page(lang, slug):
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(page_title(slug, t))}</title><meta name="description" content="{e(t("meta_desc"))}">
 <link rel="canonical" href="{SITE}{url(lang, slug)}">{alts}<link rel="alternate" hreflang="x-default" href="{SITE}{url("en", slug)}">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">{FONTS}<link rel="stylesheet" href="/assets/style.css">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">{FONTS}<link rel="stylesheet" href="/assets/style.css">{TURNSTILE_SCRIPT if slug == "offer" and TURNSTILE_SITE_KEY else ""}
 </head><body>{SPRITE}{body(lang, slug)}<script src="/assets/site.js" defer></script></body></html>"""
 
+
+TURNSTILE_SCRIPT = '<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>'
 
 ROOT_INDEX = """<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>STRAIT 14</title>
@@ -319,7 +344,7 @@ def build():
             out = DIST / lang / slug / "index.html"
             out.parent.mkdir(parents=True, exist_ok=True)
             out.write_text(full_page(lang, slug), "utf-8")
-            if not slug.startswith("order"):
+            if slug != "order/thanks":
                 urls.append(f"<url><loc>{SITE}{url(lang, slug)}</loc></url>")
     (DIST / "index.html").write_text(ROOT_INDEX, "utf-8")
     (DIST / "404.html").write_text(full_page("en", "").replace("<title>", "<title>404 · "), "utf-8")
