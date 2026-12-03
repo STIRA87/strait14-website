@@ -6,6 +6,7 @@
 
 Text lives in content/*.json. Each entry in text.json is [English, French, Dutch].
 """
+import hashlib
 import json
 import os
 import shutil
@@ -321,8 +322,15 @@ def full_page(lang, slug):
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(page_title(slug, t))}</title><meta name="description" content="{e(t("meta_desc"))}">
 <link rel="canonical" href="{SITE}{url(lang, slug)}">{alts}<link rel="alternate" hreflang="x-default" href="{SITE}{url("en", slug)}">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">{FONTS}<link rel="stylesheet" href="/assets/style.css">{TURNSTILE_SCRIPT if slug == "offer" and TURNSTILE_SITE_KEY else ""}
-</head><body>{SPRITE}{body(lang, slug)}<script src="/assets/site.js" defer></script></body></html>"""
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">{FONTS}<link rel="stylesheet" href="{asset("style.css")}">{TURNSTILE_SCRIPT if slug == "offer" and TURNSTILE_SITE_KEY else ""}
+</head><body>{SPRITE}{body(lang, slug)}<script src="{asset("site.js")}" defer></script></body></html>"""
+
+
+def asset(name):
+    """Address of a file in static/assets, with a short fingerprint of its content.
+    The address changes whenever the file changes, so browsers never keep using an old copy."""
+    digest = hashlib.md5((ROOT / "static/assets" / name).read_bytes()).hexdigest()[:8]
+    return f"/assets/{name}?v={digest}"
 
 
 TURNSTILE_SCRIPT = '<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>'
