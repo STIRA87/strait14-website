@@ -3,6 +3,7 @@
 // own key, so a forged call cannot fake a payment.
 
 import { sendMail } from "../../lib/mail.js";
+import { orderLines } from "../../lib/offer.js";
 
 const FINAL = ["paid", "failed", "canceled", "expired"];
 
@@ -25,25 +26,18 @@ export async function onRequestPost({ request, env }) {
   if (!payment || !FINAL.includes(payment.status)) return new Response("ok");
 
   const m = payment.metadata || {};
-  const test = payment.mode === "test" ? "[TEST] " : "";
+  const tag = payment.mode === "test" ? "[TEST] " : m.live_test ? "[LIVE TEST EUR 1] " : "";
   const text = [
     `Payment status: ${payment.status}`,
-    `Amount: ${payment.amount?.currency} ${payment.amount?.value}`,
+    `Amount paid: ${payment.amount?.value} ${payment.amount?.currency}`,
     `Method: ${payment.method || "-"}`,
     `Mollie payment: ${payment.id} (${payment.mode})`,
-    "",
-    `Reference: ${m.ref || "-"}`,
-    `Product: ${m.product || "-"}`,
-    `Name: ${m.name || "-"}`,
-    `Email: ${m.email || "-"}`,
-    `Company: ${m.company || "-"}`,
-    `VAT number: ${m.vat || "-"}`,
-    `Address: ${m.address || "-"}`,
+    ...orderLines(m),
   ].join("\n");
   try {
     await sendMail(env, {
       replyTo: m.email || env.CONTACT_TO || "info@strait14.com",
-      subject: `${test}Payment ${payment.status}: ${m.product || ""} - ${m.company || ""} (${m.ref || payment.id})`,
+      subject: `${tag}[Payment ${payment.status}] ${m.offer || payment.id}`,
       text,
     });
   } catch (err) {
